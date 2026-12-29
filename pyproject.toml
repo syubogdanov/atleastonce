@@ -1,0 +1,62 @@
+[build-system]
+build-backend = "uv_build"
+requires      = ["uv_build>=0.14.0,<0.15.0"]
+
+[dependency-groups]
+dev = [
+  "mypy>=2.5,<3.0",
+  "pytest-asyncio>=1.5,<2.0",
+  "pytest>=9.2,<10.0",
+  "ruff>=0.17,<0.18",
+  "taplo>=0.9,<0.10",
+]
+
+[project]
+authors = [{ name = "Sergei Bogdanov", email = "syubogdanov@outlook.com" }]
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: System :: Distributed Computing",
+  "Typing :: Typed",
+]
+dependencies = []
+description = "A fault-tolerant task queue with at-least-once execution."
+keywords = [
+  "async",
+  "asyncio",
+  "at-least-once",
+  "concurrency",
+  "fault-tolerance",
+  "python",
+  "python3",
+  "queue",
+  "task-queue",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+maintainers = [{ name = "Sergei Bogdanov", email = "syubogdanov@outlook.com" }]
+name = "atleastonce"
+readme = "README.md"
+requires-python = ">=3.14"
+version = "0.0.0"
+
+[project.scripts]
+atleastonce = "atleastonce.__main__:main"
+
+[project.urls]
+changelog     = "https://github.com/syubogdanov/atleastonce/blob/master/CHANGELOG.md"
+documentation = "https://atleastonce.readthedocs.io"
+homepage      = "https://atleastonce.readthedocs.io"
+issues        = "https://github.com/syubogdanov/atleastonce/issues"
+security      = "https://github.com/syubogdanov/atleastonce/blob/master/SECURITY.md"
+source        = "https://github.com/syubogdanov/atleastonce"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
