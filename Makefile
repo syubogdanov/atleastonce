@@ -2,23 +2,16 @@ VENV = uv run
 
 
 # Formatters
-format: black taplo
-
-black:
+format:
 	$(VENV) ruff format .
-
-taplo:
 	$(VENV) taplo format .
 
 
 # Linters
-lint: ruff mypy
-
-mypy:
-	$(VENV) mypy .
-
-ruff:
+lint:
 	$(VENV) ruff check .
+	$(VENV) taplo check .
+	$(VENV) mypy .
 
 
 # Tests
