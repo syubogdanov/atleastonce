@@ -68,7 +68,7 @@ class Router:
         priority = priority or 0
 
         @validate_method
-        def decorator(func: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
+        def decorator(task: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
             """Register the route."""
             if name in self._routes:
                 detail = (
@@ -78,7 +78,7 @@ class Router:
 
             route = Route(
                 name=name,
-                func=func,
+                task=task,
                 on_all=on_all,
                 on_leader=on_leader,
                 cron=cron,
@@ -87,6 +87,6 @@ class Router:
                 semaphore=semaphore,
             )
             self._routes[name] = route
-            return func
+            return task
 
         return decorator
