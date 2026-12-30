@@ -5,7 +5,7 @@ from atleastonce.internal.adapters.postgres.models.base import Base
 
 
 class RouteModel(Base):
-    """The route persisted in PostgreSQL."""
+    """The route model."""
 
     __tablename__ = "routes"
 
