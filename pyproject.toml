@@ -85,6 +85,7 @@ ignore = [
   "CPY001", # Missing copyright notice at top of file
   "D100",   # Missing docstring in public module.
   "D104",   # Missing docstring in public package.
+  "TC003",  # Move standard library import `X` into a type-checking block
 ]
 select = ["ALL"]
 
