@@ -9,6 +9,7 @@ dev = [
   "pytest>=9.2,<10.0",
   "ruff>=0.17,<0.18",
   "taplo>=0.9,<0.10",
+  "types-croniter>=8.0,<9.0",
 ]
 
 [project]
@@ -26,7 +27,11 @@ classifiers = [
   "Topic :: System :: Distributed Computing",
   "Typing :: Typed",
 ]
-dependencies = []
+dependencies = [
+  "croniter>=8.0,<9.0",
+  "pydantic-extra-types[cron]>=2.11,<3.0",
+  "pydantic>=2.14,<3.0",
+]
 description = "A fault-tolerant task queue with at-least-once execution."
 keywords = [
   "async",
@@ -59,6 +64,7 @@ security      = "https://github.com/syubogdanov/atleastonce/blob/master/SECURITY
 source        = "https://github.com/syubogdanov/atleastonce"
 
 [tool.mypy]
+allow_redefinition          = true
 disallow_any_unimported     = true
 disallow_incomplete_defs    = true
 disallow_untyped_calls      = true
@@ -86,6 +92,7 @@ ignore = [
   "D100",   # Missing docstring in public module.
   "D104",   # Missing docstring in public package.
   "TC001",  # Move application import `X` into a type-checking block
+  "TC002",  # Move third-party import `X` into a type-checking block
   "TC003",  # Move standard library import `X` into a type-checking block
 ]
 select = ["ALL"]
