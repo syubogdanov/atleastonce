@@ -9,11 +9,11 @@ class RouteModel(Base):
 
     __tablename__ = "routes"
 
-    name: Mapped[str] = mapped_column(String, primary_key=True)
-    cron: Mapped[str | None] = mapped_column(String, nullable=True)
-    fingerprint: Mapped[str | None] = mapped_column(String, nullable=True)
-    mutex: Mapped[str | None] = mapped_column(String, nullable=True)
-    on_all: Mapped[bool] = mapped_column(Boolean, default=False)
-    on_leader: Mapped[bool] = mapped_column(Boolean, default=False)
-    priority: Mapped[int] = mapped_column(Integer, default=0)
-    semaphore: Mapped[str | None] = mapped_column(String, nullable=True)
+    name: Mapped[str] = mapped_column(String(), primary_key=True)
+    cron: Mapped[str | None] = mapped_column(String(511), nullable=True)
+    fingerprint: Mapped[str | None] = mapped_column(String(), nullable=True)
+    mutex: Mapped[str | None] = mapped_column(String(), nullable=True)
+    on_all: Mapped[bool] = mapped_column(Boolean())
+    on_leader: Mapped[bool] = mapped_column(Boolean())
+    priority: Mapped[int] = mapped_column(Integer())
+    semaphore: Mapped[str | None] = mapped_column(String(), nullable=True)
