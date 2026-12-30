@@ -1,5 +1,4 @@
 from collections.abc import Awaitable, Callable
-from datetime import timedelta
 
 
 class Router:
