@@ -63,6 +63,7 @@ producer = Producer(
     username="postgres",
     password="postgres",
     sockets=["localhost:5432"],
+    database="postgres",
 )
 
 await producer.produce(name="task", kwargs={"who": "atleastonce"})
@@ -82,7 +83,13 @@ Use the following command:
 
 ```shell
 $ atleastonce path/to/module.py:queue
+INFO: Uvicorn running on http://127.0.0.1:59999 (Press CTRL+C to quit)
+...
 ```
+
+### Advanced
+
+...
 
 ## License
 
