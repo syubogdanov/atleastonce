@@ -9,7 +9,6 @@ class Route(BaseModel):
     """The route."""
 
     name: str
-    router: str
     func: Callable[..., Awaitable[Any]]
 
     cron: CronStr | None = None

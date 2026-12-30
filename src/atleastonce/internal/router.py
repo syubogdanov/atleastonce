@@ -78,8 +78,7 @@ class Router:
 
             route = Route(
                 name=name,
-                router=self._name,
-                func=func,
+                callable=func,
                 on_all=on_all,
                 on_leader=on_leader,
                 cron=cron,
