@@ -38,7 +38,51 @@ $ uv add atleastonce
 
 ## Usage
 
-...
+### Basic
+
+#### Route & Router
+
+First, create a *router*. It is a registry for *routes*. Simply put, a *route* is a task.
+
+```python
+from atleastonce import Router
+
+router = Router(name="router")
+
+@router.route(name="task")
+async def hello_world(who: str = "World") -> None:
+    print(f"Hello, {who}!")
+```
+
+#### Producer
+
+To push a task to the queue, use the *producer*.
+
+```python
+producer = Producer(
+    username="postgres",
+    password="postgres",
+    sockets=["localhost:5432"],
+)
+
+await producer.produce(name="task", kwargs={"who": "atleastonce"})
+```
+
+#### Queue
+
+However, for a task to be executed, you need to start the *queue*.
+
+```python
+from atleastonce import Queue
+
+queue = Queue(producer, routers=[router])
+```
+
+Use the following command:
+
+```shell
+$ atleastonce path/to/module.py:queue
+```
 
 ## License
 
