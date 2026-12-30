@@ -12,12 +12,11 @@ class Route(BaseModel):
     router: str
     func: Callable[..., Awaitable[Any]]
 
-    broadcast: bool = False
-    unicast: bool = False
-
     cron: CronStr | None = None
     mutex: str | None = None
-    priority: int | None = None
+    on_all: bool = False
+    on_leader: bool = False
+    priority: int = 0
     semaphore: str | None = None
 
     model_config = ConfigDict(
@@ -29,15 +28,15 @@ class Route(BaseModel):
 
     @computed_field  # type: ignore[prop-decorator]
     @property
-    def anycast(self) -> bool:
-        """Return whether the route is anycast."""
-        return not self.broadcast and not self.unicast
+    def on_any(self) -> bool:
+        """Return whether the route may be executed on any node."""
+        return not self.on_all and not self.on_leader
 
     @model_validator(mode="after")
     def _validate(self) -> Self:
         """Validate the route."""
-        if self.broadcast and self.unicast:
-            detail = "'broadcast' and 'unicast' are mutually exclusive"
+        if self.on_all and self.on_leader:
+            detail = "'on_all' and 'on_leader' are mutually exclusive"
             raise ValueError(detail)
 
         return self

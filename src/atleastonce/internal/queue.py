@@ -1,6 +1,7 @@
 from collections.abc import Iterable
 from itertools import combinations, product
 
+from atleastonce.internal.client import Client
 from atleastonce.internal.pydantic import validate_method
 from atleastonce.internal.router import Router
 
@@ -8,12 +9,14 @@ from atleastonce.internal.router import Router
 class Queue:
     """The queue."""
 
-    __slots__ = ("_routes",)
+    __slots__ = ("_backend", "_routes")
 
     @validate_method
-    def __init__(self, routers: Iterable[Router], /) -> None:
+    def __init__(self, client: Client, routers: Iterable[Router]) -> None:
         """Initialize the object."""
         routers = self._validate_routers(routers)
+
+        self._backend = client.backend(unsafe=True)
         self._routes = {route.name: route for router in routers for route in router.routes}
 
     @classmethod

@@ -106,3 +106,6 @@ lines-between-types = 1
 
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
+
+[tool.ruff.lint.pylint]
+max-args = 7

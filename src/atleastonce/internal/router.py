@@ -29,123 +29,63 @@ class Router:
         return list(self._routes.values())
 
     @validate_method
-    def anycast[**P, R](
+    def route[**P, R](
         self,
         *,
         name: str,
         cron: str | None = None,
         mutex: str | None = None,
+        on_all: bool | None = None,
+        on_leader: bool | None = None,
         priority: int | None = None,
         semaphore: str | None = None,
     ) -> Callable[[Callable[P, Awaitable[R]]], Callable[P, Awaitable[R]]]:
-        """Register an anycast task."""
-        self._validate(name=name, cron=cron, mutex=mutex, priority=priority, semaphore=semaphore)
+        """Register the task."""
+        if (cron is not None) and not croniter.is_valid(cron, strict=True):
+            detail = f"cron='{cron}' is malformed"
+            raise ValueError(detail)
 
-        cron = CronStr(cron) if cron else None
-
-        @validate_method
-        def decorator(func: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
-            """Register the route."""
-            route = Route(
-                name=name,
-                router=self._name,
-                func=func,
-                cron=cron,
-                mutex=mutex,
-                priority=priority,
-                semaphore=semaphore,
-            )
-            self._routes[name] = route
-            return func
-
-        return decorator
-
-    @validate_method
-    def broadcast[**P, R](
-        self,
-        *,
-        name: str,
-        cron: str | None = None,
-        mutex: str | None = None,
-        priority: int | None = None,
-        semaphore: str | None = None,
-    ) -> Callable[[Callable[P, Awaitable[R]]], Callable[P, Awaitable[R]]]:
-        """Register a broadcast task."""
-        self._validate(name=name, cron=cron, mutex=mutex, priority=priority, semaphore=semaphore)
-
-        cron = CronStr(cron) if cron else None
-
-        @validate_method
-        def decorator(func: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
-            """Register the route."""
-            route = Route(
-                name=name,
-                router=self._name,
-                func=func,
-                broadcast=True,
-                cron=cron,
-                mutex=mutex,
-                priority=priority,
-                semaphore=semaphore,
-            )
-            self._routes[name] = route
-            return func
-
-        return decorator
-
-    @validate_method
-    def unicast[**P, R](
-        self,
-        *,
-        name: str,
-        cron: str | None = None,
-        mutex: str | None = None,
-        priority: int | None = None,
-        semaphore: str | None = None,
-    ) -> Callable[[Callable[P, Awaitable[R]]], Callable[P, Awaitable[R]]]:
-        """Register a unicast task."""
-        self._validate(name=name, cron=cron, mutex=mutex, priority=priority, semaphore=semaphore)
-
-        cron = CronStr(cron) if cron else None
-
-        @validate_method
-        def decorator(func: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
-            """Register the route."""
-            route = Route(
-                name=name,
-                router=self._name,
-                func=func,
-                unicast=True,
-                cron=cron,
-                mutex=mutex,
-                priority=priority,
-                semaphore=semaphore,
-            )
-            self._routes[name] = route
-            return func
-
-        return decorator
-
-    def _validate(
-        self,
-        *,
-        name: str,
-        cron: str | None = None,
-        mutex: str | None = None,
-        priority: int | None = None,
-        semaphore: str | None = None,
-    ) -> None:
-        """Validate the route."""
-        if (cron is not None) and (not croniter.is_valid(cron, strict=True)):
-            detail = f"The cron='{cron}' is malformed"
+        if on_all and on_leader:
+            detail = "'on_all' and 'on_leader' are mutually exclusive"
             raise ValueError(detail)
 
         if (cron is None) and (
-            (mutex is not None) or (priority is not None) or (semaphore is not None)
+            (mutex is not None)
+            or (on_all is not None)
+            or (on_leader is not None)
+            or (priority is not None)
+            or (semaphore is not None)
         ):
-            detail = "'mutex', 'priority' and 'semaphore' are meant to be used with 'cron'"
+            detail = (
+                "'mutex', 'on_all', 'on_leader', 'priority' and/or 'semaphore' are meant to be used"
+                " with 'cron'"
+            )
             raise ValueError(detail)
 
-        if name in self._routes:
-            detail = f"The router name='{self._name}' already has a route with the name='{name}'"
-            raise ValueError(detail)
+        cron = CronStr(cron) if cron else None
+        priority = priority or 0
+
+        @validate_method
+        def decorator(func: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
+            """Register the route."""
+            if name in self._routes:
+                detail = (
+                    f"The router name='{self._name}' already has a route with the name='{name}'"
+                )
+                raise ValueError(detail)
+
+            route = Route(
+                name=name,
+                router=self._name,
+                func=func,
+                on_all=bool(on_all),
+                on_leader=bool(on_leader),
+                cron=cron,
+                mutex=mutex,
+                priority=priority,
+                semaphore=semaphore,
+            )
+            self._routes[name] = route
+            return func
+
+        return decorator
