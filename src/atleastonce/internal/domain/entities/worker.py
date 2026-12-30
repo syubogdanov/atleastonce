@@ -1,7 +1,7 @@
 from pydantic import AwareDatetime, BaseModel, ConfigDict, PositiveInt
 
 
-class Worker(BaseModel):
+class WorkerEntity(BaseModel):
     """The worker."""
 
     hostname: str

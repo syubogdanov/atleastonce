@@ -2,8 +2,8 @@ from collections.abc import Iterable
 from itertools import combinations, product
 
 from atleastonce.internal.client import Client
-from atleastonce.internal.pydantic import validate_method
 from atleastonce.internal.router import Router
+from atleastonce.internal.utils.pydantic import validate_method
 
 
 class Queue:

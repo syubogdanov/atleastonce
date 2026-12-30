@@ -3,8 +3,8 @@ from collections.abc import Awaitable, Callable
 from croniter import croniter
 from pydantic_extra_types.cron import CronStr
 
-from atleastonce.internal.pydantic import validate_method
-from atleastonce.internal.route import Route
+from atleastonce.internal.domain.entities.route import RouteEntity
+from atleastonce.internal.utils.pydantic import validate_method
 
 
 class Router:
@@ -16,7 +16,7 @@ class Router:
     def __init__(self, *, name: str) -> None:
         """Initialize the object."""
         self._name = name
-        self._routes: dict[str, Route] = {}
+        self._routes: dict[str, RouteEntity] = {}
 
     @property
     def name(self) -> str:
@@ -24,7 +24,7 @@ class Router:
         return self._name
 
     @property
-    def routes(self) -> list[Route]:
+    def routes(self) -> list[RouteEntity]:
         """Return the routes."""
         return list(self._routes.values())
 
@@ -76,7 +76,7 @@ class Router:
                 )
                 raise ValueError(detail)
 
-            route = Route(
+            route = RouteEntity(
                 name=name,
                 task=task,
                 on_all=on_all,

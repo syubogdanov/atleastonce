@@ -1,7 +1,7 @@
 from typing import Any
 
 from atleastonce.internal.backend import Backend
-from atleastonce.internal.pydantic import NonNegativeTimedelta, validate_method
+from atleastonce.internal.utils.pydantic import NonNegativeTimedelta, validate_method
 
 
 class Client:

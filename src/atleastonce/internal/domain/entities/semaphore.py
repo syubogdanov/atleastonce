@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict, PositiveInt
 
 
-class Semaphore(BaseModel):
+class SemaphoreEntity(BaseModel):
     """The semaphore."""
 
     name: str

@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, computed_field, model_validator
 from pydantic_extra_types.cron import CronStr
 
 
-class Route(BaseModel):
+class RouteEntity(BaseModel):
     """The route."""
 
     name: str
