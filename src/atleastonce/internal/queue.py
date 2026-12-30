@@ -1,8 +1,7 @@
 from collections.abc import Iterable
 from itertools import combinations, product
 
-from pydantic import validate_call
-
+from atleastonce.internal.pydantic import validate_method
 from atleastonce.internal.router import Router
 
 
@@ -11,7 +10,7 @@ class Queue:
 
     __slots__ = ("_routes",)
 
-    @validate_call
+    @validate_method
     def __init__(self, routers: Iterable[Router], /) -> None:
         """Initialize the object."""
         routers = self._validate_routers(routers)

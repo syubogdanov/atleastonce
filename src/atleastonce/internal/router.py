@@ -1,9 +1,9 @@
 from collections.abc import Awaitable, Callable
 
 from croniter import croniter
-from pydantic import validate_call
 from pydantic_extra_types.cron import CronStr
 
+from atleastonce.internal.pydantic import validate_method
 from atleastonce.internal.route import Route
 
 
@@ -12,7 +12,7 @@ class Router:
 
     __slots__ = ("_name", "_routes")
 
-    @validate_call
+    @validate_method
     def __init__(self, *, name: str) -> None:
         """Initialize the object."""
         self._name = name
@@ -28,7 +28,7 @@ class Router:
         """Return the routes."""
         return list(self._routes.values())
 
-    @validate_call
+    @validate_method
     def anycast[**P, R](
         self,
         *,
@@ -43,7 +43,7 @@ class Router:
 
         cron = CronStr(cron) if cron else None
 
-        @validate_call
+        @validate_method
         def decorator(func: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
             """Register the route."""
             route = Route(
@@ -60,7 +60,7 @@ class Router:
 
         return decorator
 
-    @validate_call
+    @validate_method
     def broadcast[**P, R](
         self,
         *,
@@ -75,7 +75,7 @@ class Router:
 
         cron = CronStr(cron) if cron else None
 
-        @validate_call
+        @validate_method
         def decorator(func: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
             """Register the route."""
             route = Route(
@@ -93,7 +93,7 @@ class Router:
 
         return decorator
 
-    @validate_call
+    @validate_method
     def unicast[**P, R](
         self,
         *,
@@ -108,7 +108,7 @@ class Router:
 
         cron = CronStr(cron) if cron else None
 
-        @validate_call
+        @validate_method
         def decorator(func: Callable[P, Awaitable[R]], /) -> Callable[P, Awaitable[R]]:
             """Register the route."""
             route = Route(
