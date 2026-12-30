@@ -63,6 +63,8 @@ class Router:
             raise ValueError(detail)
 
         cron = CronStr(cron) if cron else None
+        on_all = bool(on_all)
+        on_leader = bool(on_leader)
         priority = priority or 0
 
         @validate_method
@@ -78,8 +80,8 @@ class Router:
                 name=name,
                 router=self._name,
                 func=func,
-                on_all=bool(on_all),
-                on_leader=bool(on_leader),
+                on_all=on_all,
+                on_leader=on_leader,
                 cron=cron,
                 mutex=mutex,
                 priority=priority,
