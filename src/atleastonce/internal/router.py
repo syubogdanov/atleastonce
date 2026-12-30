@@ -29,7 +29,7 @@ class Router:
         return list(self._routes.values())
 
     @validate_method
-    def route[**P, R](
+    def route[**P, R](  # noqa: PLR0913
         self,
         *,
         name: str,

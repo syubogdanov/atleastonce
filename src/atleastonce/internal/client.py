@@ -1,3 +1,5 @@
+from typing import Any
+
 from atleastonce.internal.backend import Backend
 from atleastonce.internal.pydantic import NonNegativeTimedelta, validate_method
 
@@ -22,10 +24,12 @@ class Client:
         return self._backend
 
     @validate_method
-    def enqueue(
+    def enqueue(  # noqa: PLR0913
         self,
         *,
         name: str,
+        args: tuple[Any, ...] | None = None,
+        kwargs: dict[str, Any] | None = None,
         delay: NonNegativeTimedelta | None = None,
         mutex: str | None = None,
         on_all: bool | None = None,
