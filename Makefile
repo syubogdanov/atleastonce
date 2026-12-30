@@ -4,13 +4,13 @@ VENV = uv run
 # Formatters
 format:
 	$(VENV) ruff format .
-	$(VENV) taplo format .
+	$(VENV) taplo format pyproject.toml
 
 
 # Linters
 lint:
 	$(VENV) ruff check .
-	$(VENV) taplo check .
+	$(VENV) taplo check pyproject.toml
 	$(VENV) mypy .
 
 

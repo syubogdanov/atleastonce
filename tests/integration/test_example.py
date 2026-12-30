@@ -1,2 +1,5 @@
 class TestExample:
-    def test__example(self) -> None: ...
+    """Tests of ``Example``."""
+
+    def test__example(self) -> None:
+        """Test: example."""

@@ -1,4 +1,5 @@
-def main() -> None: ...
+def main() -> None:
+    """Run the CLI."""
 
 
 if __name__ == "__main__":

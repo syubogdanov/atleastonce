@@ -58,5 +58,42 @@ issues        = "https://github.com/syubogdanov/atleastonce/issues"
 security      = "https://github.com/syubogdanov/atleastonce/blob/master/SECURITY.md"
 source        = "https://github.com/syubogdanov/atleastonce"
 
+[tool.mypy]
+disallow_any_unimported     = true
+disallow_incomplete_defs    = true
+disallow_untyped_calls      = true
+disallow_untyped_decorators = true
+disallow_untyped_defs       = true
+explicit_package_bases      = true
+mypy_path                   = "src"
+no_implicit_optional        = true
+python_version              = "3.14"
+strict_equality             = true
+warn_unused_ignores         = true
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+
+[tool.ruff]
+line-length    = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+ignore = [
+  "BLE001", # Checks for `except` clauses that catch all exceptions.
+  "COM812", # Trailing comma missing
+  "CPY001", # Missing copyright notice at top of file
+  "D100",   # Missing docstring in public module.
+  "D104",   # Missing docstring in public package.
+]
+select = ["ALL"]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+lines-between-types = 1
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/test_*.py" = ["S101"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
