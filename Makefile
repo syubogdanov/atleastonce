@@ -1,6 +1,8 @@
 VENV = uv run
 
 
+all: format lint test
+
 # Formatters
 format:
 	$(VENV) ruff format .
