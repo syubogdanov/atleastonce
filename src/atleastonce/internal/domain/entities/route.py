@@ -12,6 +12,7 @@ class RouteEntity(BaseModel):
     task: Callable[..., Awaitable[Any]]
 
     cron: CronStr | None = None
+    fingerprint: str | None = None
     mutex: str | None = None
     on_all: bool = False
     on_leader: bool = False

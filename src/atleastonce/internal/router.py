@@ -34,6 +34,7 @@ class Router:
         *,
         name: str,
         cron: str | None = None,
+        fingerprint: str | None = None,
         mutex: str | None = None,
         on_all: bool | None = None,
         on_leader: bool | None = None,
@@ -50,15 +51,16 @@ class Router:
             raise ValueError(detail)
 
         if (cron is None) and (
-            (mutex is not None)
+            (fingerprint is not None)
+            or (mutex is not None)
             or (on_all is not None)
             or (on_leader is not None)
             or (priority is not None)
             or (semaphore is not None)
         ):
             detail = (
-                "'mutex', 'on_all', 'on_leader', 'priority' and/or 'semaphore' are meant to be used"
-                " with 'cron'"
+                "'fingerprint', 'mutex', 'on_all', 'on_leader', 'priority' and/or 'semaphore' are "
+                "meant to be used with 'cron'"
             )
             raise ValueError(detail)
 
@@ -79,6 +81,7 @@ class Router:
             route = RouteEntity(
                 name=name,
                 task=task,
+                fingerprint=fingerprint,
                 on_all=on_all,
                 on_leader=on_leader,
                 cron=cron,
