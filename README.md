@@ -81,7 +81,7 @@ from atleastonce import Client
 
 client = Client(transport)
 
-await client.tasks.enqueue(name="task", kwargs={"who": "atleastonce"})
+await client.tasks.post(name="task", kwargs={"who": "atleastonce"})
 ```
 
 #### Worker
@@ -123,7 +123,7 @@ async def clock() -> None:
 Tasks support *priorities*. The higher the *priority*, the sooner a task is picked up. The default is zero.
 
 ```python
-await client.tasks.enqueue(name="task", priority=1)
+await client.tasks.post(name="task", priority=1)
 ```
 
 Cron tasks also support *priorities*.
@@ -142,7 +142,7 @@ async def important() -> None:
 You may want to execute tasks on all *workers*. For example, to reload a configuration.
 
 ```python
-await client.tasks.enqueue(name="task", broadcast=True)
+await client.tasks.post(name="task", broadcast=True)
 ```
 
 Cron tasks also support *broadcast* execution.
@@ -158,7 +158,7 @@ async def reload() -> None:
 You may want to always execute tasks on the same *worker*. For example, to reuse a local cache.
 
 ```python
-await client.tasks.enqueue(name="task", leader=True)
+await client.tasks.post(name="task", leader=True)
 ```
 
 Cron tasks also support *leader* execution.
