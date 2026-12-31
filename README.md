@@ -40,7 +40,7 @@ $ uv add atleastonce
 
 ### Basic
 
-#### Route & Router
+#### Router & Routes
 
 First, create a *router*. It is a registry for *routes*. Simply put, a *route* is a task.
 
@@ -54,35 +54,50 @@ async def hello_world(who: str = "World") -> None:
     print(f"Hello, {who}!")
 ```
 
-#### Producer
+#### Transport
 
-To push a task to the queue, use the *producer*.
+Next, create a *transport*. It manages *PostgreSQL* resources: connections, cursors, etc.
 
 ```python
-producer = Producer(
+from atleastonce import Transport
+
+transport = Transport(
     username="postgres",
     password="postgres",
     sockets=["localhost:5432"],
     database="postgres",
 )
+```
+
+> [!TIP]
+> Reuse the *transport* whenever possible. This avoids unnecessary overhead.
+
+#### Producer
+
+To enqueue tasks, create a *producer*.
+
+```python
+from atleastonce import Producer
+
+producer = Producer(transport)
 
 await producer.produce(name="task", kwargs={"who": "atleastonce"})
 ```
 
-#### Queue
+#### Worker
 
-However, for a task to be executed, you need to start the *queue*.
+To execute tasks, create a *worker*.
 
 ```python
-from atleastonce import Queue
+from atleastonce import Worker
 
-queue = Queue(producer, routers=[router])
+worker = Worker(transport, routers=[router])
 ```
 
-Use the following command:
+Then start the *worker* with the command:
 
 ```shell
-$ atleastonce path/to/module.py:queue
+$ atleastonce path/to/module.py:worker
 INFO: Uvicorn running on http://127.0.0.1:59999 (Press CTRL+C to quit)
 ...
 ```
