@@ -1,10 +1,10 @@
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.types import Boolean, Integer, String
 
-from atleastonce.internal.adapters.postgres.models.base import Base
+from atleastonce.internal.adapters.postgres.models.base import BaseModel
 
 
-class RouteModel(Base):
+class RouteModel(BaseModel):
     """The route model."""
 
     __tablename__ = "routes"
