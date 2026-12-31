@@ -115,9 +115,6 @@ async def clock() -> None:
     print(now.isoformat())
 ```
 
-> [!NOTE]
-> Cron tasks are also queued. Just like regular tasks.
-
 #### Priority
 
 Tasks support *priorities*. The higher the *priority*, the sooner a task is picked up. The default is zero.
@@ -133,9 +130,6 @@ Cron tasks also support *priorities*.
 async def important() -> None:
     print("This is an important task!")
 ```
-
-> [!NOTE]
-> Priorities can be both positive and negative.
 
 #### Broadcast
 
@@ -169,9 +163,6 @@ async def leader() -> None:
     hostname = socket.gethostname()
     print(f"Leader: {hostname}")
 ```
-
-> [!NOTE]
-> Leader is elected automatically. You don't need to do anything.
 
 ## License
 
