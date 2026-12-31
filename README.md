@@ -104,7 +104,74 @@ INFO: Uvicorn running on http://127.0.0.1:59999 (Press CTRL+C to quit)
 
 ### Advanced
 
-...
+#### Cron
+
+To execute tasks periodically, use *cron* expressions.
+
+```python
+@router.route(name="task", cron="* * * * *")
+async def clock() -> None:
+    now = datetime.now(UTC)
+    print(now.isoformat())
+```
+
+> [!NOTE]
+> Cron tasks are queued like regular tasks.
+
+#### Priority
+
+Tasks support *priorities*. The higher the *priority*, the sooner a task is picked up. The default is zero.
+
+```python
+await producer.produce(name="task", priority=1)
+```
+
+Cron tasks also support *priorities*.
+
+```python
+@router.route(name="task", cron="* * * * *", priority=42)
+async def important() -> None:
+    print("This is an important task!")
+```
+
+> [!NOTE]
+> Priorities can be both positive and negative.
+
+#### Broadcast
+
+You may want to execute tasks on all *workers*. For example, to reload a configuration.
+
+```python
+await producer.produce(name="task", broadcast=True)
+```
+
+Cron tasks also support *broadcast* execution.
+
+```python
+@router.route(name="task", cron="* * * * *", broadcast=True)
+async def reload() -> None:
+    print("Reload...")
+```
+
+#### Leader
+
+You may want to always execute tasks on the same *worker*. For example, to reuse a local cache.
+
+```python
+await producer.produce(name="task", leader=True)
+```
+
+Cron tasks also support *leader* execution.
+
+```python
+@router.route(name="task", cron="* * * * *", leader=True)
+async def leader() -> None:
+    hostname = socket.gethostname()
+    print(f"Leader: {hostname}")
+```
+
+> [!NOTE]
+> Leader is elected automatically. You don't need to do anything.
 
 ## License
 
