@@ -116,7 +116,7 @@ async def clock() -> None:
 ```
 
 > [!NOTE]
-> Cron tasks are queued like regular tasks.
+> Cron tasks are also queued. Just like regular tasks.
 
 #### Priority
 
